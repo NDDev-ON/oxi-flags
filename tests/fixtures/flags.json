@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open-feature/cli/main/schema/v0/flag-manifest.json",
+  "flags": {
+    "api.accept-writes": {
+      "flagType": "boolean",
+      "defaultValue": true,
+      "description": "Off: every request that changes data answers 503. Reading goes on.",
+      "owner": "apps/api"
+    },
+    "orders.page-size": {
+      "flagType": "integer",
+      "defaultValue": 50,
+      "description": "How many orders one page of the list holds.",
+      "owner": "services/orders",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "orders.discount-share": {
+      "flagType": "float",
+      "defaultValue": 0.0,
+      "description": "The share of the price taken off every new order.",
+      "owner": "services/orders",
+      "minimum": 0,
+      "maximum": 1,
+      "removeWith": "#412"
+    },
+    "orders.confirmation": {
+      "flagType": "string",
+      "defaultValue": "manual",
+      "description": "Who confirms a new order.\n\n`manual`: a manager. `auto`: the order confirms itself.",
+      "owner": "services/orders",
+      "allowedValues": ["manual", "auto"]
+    }
+  }
+}

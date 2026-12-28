@@ -1,0 +1,77 @@
+[package]
+name = "oxi-flags"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "Apache-2.0"
+repository = "https://github.com/NDDev-Technocracy-OpenNetwork/oxi-flags"
+description = "Flags by the OpenFeature standard: a key file, typed methods, and append-only values in PostgreSQL"
+readme = "README.md"
+keywords = ["feature-flags", "openfeature", "postgres", "sqlx", "codegen"]
+categories = ["config", "database", "development-tools::build-utils"]
+exclude = [
+    ".github/",
+    ".gitleaks.toml",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "clippy.toml",
+    "deny.toml",
+    "justfile",
+    "rust-toolchain.toml",
+    "scripts/",
+]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[features]
+# Nothing by default. A project names the crate twice: as a dependency with `store`, and as a build
+# dependency with `build`. A feature that stood in the default would be compiled into the build
+# script as well.
+default = []
+# The generator of the typed methods, for the build script of a project. Needs nothing of the runtime.
+build = []
+# The provider, the reading, the schema migrations, and the append-only change store.
+store = [
+    "dep:chrono",
+    "dep:open-feature",
+    "dep:sqlx",
+    "dep:tokio",
+    "dep:tracing",
+    "dep:uuid",
+]
+# The commands `list`, `set`, `unset`, `history` as a clap subcommand.
+command = ["store", "dep:clap"]
+# The provider of a store and the OpenFeature SDK itself, for code that holds a client of the SDK of
+# its own. It follows the version of the SDK and stands outside the promise that this crate only grows.
+sdk = ["store"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+
+chrono = { version = "0.4.44", features = ["serde"], optional = true }
+clap = { version = "4.6", default-features = false, features = ["std", "derive", "help", "usage", "error-context"], optional = true }
+open-feature = { version = "0.3.0", optional = true }
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-aws-lc-rs", "uuid", "chrono", "migrate"], optional = true }
+tokio = { version = "1", features = ["rt", "sync", "time"], optional = true }
+tracing = { version = "0.1", optional = true }
+uuid = { version = "1.21", features = ["serde", "v4", "v7"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync", "net", "io-util"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+uuid = { version = "1.21", features = ["serde", "v4", "v7"] }
+
+[[test]]
+name = "behaviours"
+path = "tests/behaviours/main.rs"
+required-features = ["store", "command", "sdk"]
