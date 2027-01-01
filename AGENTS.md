@@ -1,4 +1,4 @@
-# Oxi Flags (`NDDev-Technocracy-OpenNetwork/oxi-flags`)
+# Oxi Flags (`NDDev-ON/oxi-flags`)
 
 Pure-Rust, OpenFeature-compliant feature flags backed by a compile-time `flags.json` manifest, generated typed accessors, and an append-only PostgreSQL change log (`Apache-2.0`).
 
