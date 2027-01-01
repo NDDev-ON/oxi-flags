@@ -1,7 +1,7 @@
 # oxi-flags
 
-[![CI](https://github.com/NDDev-Technocracy-OpenNetwork/oxi-flags/actions/workflows/ci.yaml/badge.svg)](https://github.com/NDDev-Technocracy-OpenNetwork/oxi-flags/actions/workflows/ci.yaml)
-[![CodeQL](https://github.com/NDDev-Technocracy-OpenNetwork/oxi-flags/actions/workflows/codeql.yaml/badge.svg)](https://github.com/NDDev-Technocracy-OpenNetwork/oxi-flags/actions/workflows/codeql.yaml)
+[![CI](https://github.com/NDDev-ON/oxi-flags/actions/workflows/ci.yaml/badge.svg)](https://github.com/NDDev-ON/oxi-flags/actions/workflows/ci.yaml)
+[![CodeQL](https://github.com/NDDev-ON/oxi-flags/actions/workflows/codeql.yaml/badge.svg)](https://github.com/NDDev-ON/oxi-flags/actions/workflows/codeql.yaml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Pure-Rust, OpenFeature-compliant feature flags backed by a compile-time `flags.json` manifest, generated typed accessors, and an append-only PostgreSQL change log.
